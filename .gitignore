@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+__pycache__/
+.python-version
+preview-desktop.png
+preview-mobile.png
+CURSOR_PROMPT.md
+README_FIRST.txt
