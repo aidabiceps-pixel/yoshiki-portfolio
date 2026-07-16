@@ -1,55 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: 制作者名・表記を変更 -->
   <title>YOSHIKI｜京都のWebデザイナー</title>
-  <meta name="description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
-  <!-- TODO: 公開URLを変更 -->
+  <meta name="description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを、構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
   <link rel="canonical" href="https://yoshiki-portfolio.pages.dev/">
+
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <!-- TODO: 公開URLを変更 -->
   <meta property="og:url" content="https://yoshiki-portfolio.pages.dev/">
-  <!-- TODO: 制作者名・表記を変更 -->
   <meta property="og:title" content="YOSHIKI｜京都のWebデザイナー">
-  <meta property="og:description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
-  <!-- TODO: 公開URLを変更 -->
+  <meta property="og:description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを、構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
   <meta property="og:image" content="https://yoshiki-portfolio.pages.dev/og-image.svg">
+
   <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: 制作者名・表記を変更 -->
   <meta name="twitter:title" content="YOSHIKI｜京都のWebデザイナー">
-  <meta name="twitter:description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
-  <!-- TODO: 公開URLを変更 -->
+  <meta name="twitter:description" content="京都を拠点に、個人事業主や店舗のWebサイト・LPを、構成、デザイン、実装まで一貫して制作するWebデザイナーのポートフォリオ。">
   <meta name="twitter:image" content="https://yoshiki-portfolio.pages.dev/og-image.svg">
+
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Person",
     "name": "YOSHIKI",
-    "description": "京都を拠点に、個人事業主や店舗のWebサイト・LPを構成、デザイン、実装まで一貫して制作するWebデザイナー。",
+    "jobTitle": "Web Designer / Front-end",
     "url": "https://yoshiki-portfolio.pages.dev/",
-    "areaServed": "JP",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Kyoto",
       "addressCountry": "JP"
     },
-    "email": "your-email@example.com",
-    "sameAs": [
-      "https://www.instagram.com/"
-    ],
     "knowsAbout": [
+      "Information Architecture",
       "Web Design",
       "Landing Page",
-      "Instagram Creative",
-      "Frontend Implementation"
+      "Responsive Web Design",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Instagram Creative"
     ]
   }
   </script>
@@ -59,18 +52,22 @@
 
   <header class="site-header" id="top">
     <div class="site-header__inner">
-      <!-- TODO: 制作者名・表記を変更 -->
-      <a class="site-logo" href="#top">YOSHIKI</a>
+      <a class="site-logo" href="#top" aria-label="YOSHIKI トップへ">YOSHIKI</a>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
-        <span class="nav-toggle__line" aria-hidden="true"></span>
-        <span class="nav-toggle__line" aria-hidden="true"></span>
+        <span class="nav-toggle__label" aria-hidden="true">Menu</span>
+        <span class="nav-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
       </button>
+
       <nav class="site-nav" id="site-nav" aria-label="主要ナビゲーション">
         <ul class="site-nav__list">
-          <li><a href="#works">Works</a></li>
-          <li><a href="#capabilities">Capabilities</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#works"><span>01</span>Works</a></li>
+          <li><a href="#capabilities"><span>02</span>Capabilities</a></li>
+          <li><a href="#about"><span>03</span>About</a></li>
+          <li><a href="#contact"><span>04</span>Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -78,334 +75,390 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero__grid">
+      <div class="hero__inner">
         <div class="hero__copy">
-          <p class="label">KYOTO / WEB DESIGN</p>
-          <h1 id="hero-heading">伝えたいことを整理して、<br>届くかたちに。</h1>
-          <p class="hero__lead">個人事業主や店舗のWebサイト・LPを、構成からデザイン、実装まで一貫して制作します。</p>
-          <p class="hero__meta">Web Design / Landing Page / Instagram Creative</p>
+          <p class="eyebrow">KYOTO / WEB DESIGN / YOSHIKI</p>
+          <h1 id="hero-heading">
+            <span>伝える順番から、</span>
+            <span>デザインする。</span>
+          </h1>
+          <p class="hero__lead">事業の魅力を整理し、<br>Webサイト・LP・SNSクリエイティブとして、<br>構成からデザイン、実装まで一貫して形にします。</p>
+          <p class="hero__services">Web Site <i aria-hidden="true"></i> Landing Page <i aria-hidden="true"></i> Social Creative</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#works">制作実績を見る</a>
-            <a class="btn btn--ghost" href="#contact">制作について相談する</a>
+            <a class="button button--solid" href="#works">実績を見る<span aria-hidden="true">↘</span></a>
+            <a class="button button--line" href="#contact">制作について相談する<span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <aside class="hero__aside" aria-label="制作者情報">
-          <div class="hero__aside-frame">
-            <p class="hero__name"><!-- TODO: 制作者名・表記を変更 -->YOSHIKI</p>
-            <p class="hero__place">Kyoto, Japan</p>
-            <p class="hero__concept">整理して、届くかたちへ。</p>
-            <dl class="hero__index">
-              <div>
-                <dt>01</dt>
-                <dd>Corporate</dd>
-              </div>
-              <div>
-                <dt>02</dt>
-                <dd>Landing Page</dd>
-              </div>
-              <div>
-                <dt>03</dt>
-                <dd>Social Creative</dd>
-              </div>
-            </dl>
-            <div class="hero__fragment" aria-hidden="true">
-              <img src="./assets/images/works/instagram/instagram-01-gion-shirakawa.webp" alt="" width="1080" height="1350">
-            </div>
+
+        <div class="hero__visual">
+          <p class="hero__count">Selected Works <span>— 03</span></p>
+          <div class="hero-collage">
+            <a class="hero-collage__item hero-collage__item--oyagi" href="#work-oyagi" aria-label="実績01 OYAGIへ">
+              <img src="./assets/images/works/oyagi/convenience.jpg" alt="OYAGI コーポレートサイトで使用したコンビニエンスストアの写真" width="6000" height="4000" fetchpriority="high" decoding="async">
+              <span><b>01</b> OYAGI</span>
+            </a>
+            <a class="hero-collage__item hero-collage__item--solairo" href="#work-solairo" aria-label="実績02 SOLAIROへ">
+              <img src="./assets/images/works/solairo/petil.png" alt="SOLAIROで使用したペットのアート作品" width="933" height="1400" decoding="async">
+              <span><b>02</b> SOLAIRO</span>
+            </a>
+            <a class="hero-collage__item hero-collage__item--instagram" href="#work-instagram" aria-label="実績03 Instagram Creativeへ">
+              <img src="./assets/images/works/instagram/instagram-01-gion-shirakawa.webp" alt="中勝観光バスの祇園白川Instagram投稿" width="1080" height="1350" decoding="async">
+              <span><b>03</b> Instagram Creative</span>
+            </a>
           </div>
-        </aside>
+        </div>
+      </div>
+      <p class="hero__scroll" aria-hidden="true"><span></span>Scroll to explore</p>
+    </section>
+
+    <section class="statement" aria-labelledby="statement-heading">
+      <div class="statement__inner">
+        <p class="section-number">00 / Statement</p>
+        <div class="statement__content">
+          <h2 id="statement-heading"><span>見た目を作る前に、</span><span>伝える内容と順番を整える。</span></h2>
+          <div class="statement__body">
+            <p>Webサイトには、情報を載せるだけでなく、見る人が迷わず理解し、次の行動へ進める流れが必要です。</p>
+            <p>事業の目的、届けたい相手、伝えるべき内容を整理し、一つの意図で構成・デザイン・実装をつなげます。</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="works" id="works" aria-labelledby="works-heading">
-      <div class="section-head">
-        <p class="label">Selected Works</p>
-        <h2 id="works-heading">制作実績</h2>
-        <p class="section-head__text">コーポレートサイト、感情訴求型のLP、SNSクリエイティブまで。伝える順番と、届くかたちを一緒に考える制作です。</p>
+      <div class="section-intro page-shell">
+        <p class="section-number">01 / Selected Works</p>
+        <div>
+          <h2 id="works-heading">Selected Works</h2>
+          <p>異なる業種と目的に合わせて、<br>伝え方から組み立てた3つの実績。</p>
+        </div>
       </div>
 
       <article class="work work--oyagi" id="work-oyagi" aria-labelledby="work-oyagi-title">
-        <div class="work__intro">
-          <p class="work__index"><span>01</span> / Corporate Website</p>
-          <h3 id="work-oyagi-title">OYAGI</h3>
-          <p class="work__tagline">人に、街に、丁寧を。</p>
-          <p class="work__summary">地域に根ざしてコンビニエンスストアを運営する企業のコーポレートサイト。企業姿勢、事業内容、採用情報、会社情報、お知らせ、お問い合わせを整理し、企業としての信頼感と採用への入口を両立したサイト。</p>
+        <header class="work-heading page-shell">
+          <p class="work-heading__index">01</p>
+          <div class="work-heading__main">
+            <p class="work-heading__category">Corporate Website</p>
+            <h3 id="work-oyagi-title">OYAGI</h3>
+          </div>
+          <p class="work-heading__message">人に、街に、丁寧を。</p>
+        </header>
+
+        <div class="oyagi-project page-shell" data-motion>
+          <div class="oyagi-project__brand">
+            <p>Project Cover</p>
+            <img src="./assets/images/works/oyagi/logo.png" alt="OYAGIのロゴ" width="902" height="1009" loading="lazy" decoding="async">
+            <span>Corporate identity<br>and local trust.</span>
+          </div>
+          <figure class="oyagi-project__photo">
+            <img src="./assets/images/works/oyagi/convenience.jpg" alt="地域に根ざして運営するコンビニエンスストアの外観" width="6000" height="4000" loading="lazy" decoding="async">
+          </figure>
+          <p class="oyagi-project__caption">KYOTO / CORPORATE WEBSITE / 2026</p>
         </div>
 
-        <div class="work__cover">
-          <p class="cover-badge">PROJECT COVER</p>
-          <div class="oyagi-cover">
-            <div class="oyagi-cover__logo">
-              <img src="./assets/images/works/oyagi/logo.png" alt="OYAGIのロゴ" width="902" height="1009">
+        <div class="work-detail page-shell">
+          <p class="work-detail__summary">地域に根ざしてコンビニエンスストアを運営する企業のコーポレートサイト。</p>
+          <div class="work-detail__columns">
+            <section>
+              <p class="detail-label">Challenge</p>
+              <h4>課題</h4>
+              <p>企業姿勢、事業内容、採用情報を、それぞれ独立した情報ではなく、一つの企業像として伝える必要がありました。</p>
+            </section>
+            <section>
+              <p class="detail-label">Design Intent</p>
+              <h4>設計意図</h4>
+              <p>「丁寧さ」という一つの軸で情報を再構成。地域に根ざす企業としての信頼感と、働く人の温度が伝わる導線を設計しました。</p>
+            </section>
+          </div>
+          <div class="work-detail__footer">
+            <div>
+              <p class="detail-label">Scope</p>
+              <ul class="scope-list" aria-label="OYAGIの担当範囲">
+                <li>Information Architecture</li>
+                <li>Web Design</li>
+                <li>Responsive Design</li>
+                <li>Front-end</li>
+              </ul>
             </div>
-            <figure class="oyagi-cover__photo">
-              <img src="./assets/images/works/oyagi/convenience.jpg" alt="地域のコンビニエンスストア店舗の外観" width="6000" height="4000" loading="lazy" decoding="async">
-            </figure>
-            <div class="oyagi-cover__swatches" aria-hidden="true">
-              <span class="swatch swatch--navy"></span>
-              <span class="swatch swatch--white"></span>
-              <span class="swatch swatch--red"></span>
-            </div>
+            <a class="project-link" href="https://oyagi.co/" target="_blank" rel="noopener noreferrer">公開サイトを見る<span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-
-        <div class="work__body">
-          <div class="work__block">
-            <h4>課題</h4>
-            <p>企業の姿勢、事業内容、採用情報がそれぞれ独立して見えてしまう状態を、「丁寧さ」という一つの軸で読み進められる構成へ整理する必要がありました。</p>
-          </div>
-          <div class="work__block">
-            <h4>設計の要点</h4>
-            <p>企業の姿勢、事業内容、採用情報をばらばらに見せるのではなく、「丁寧さ」という一つの軸で再構成。地域に根ざす企業としての信頼感と、働く人の温度が伝わる導線を設計しました。</p>
-          </div>
-          <div class="work__block">
-            <h4>担当範囲</h4>
-            <!-- 担当範囲の差し替えはこのリストのみ編集 -->
-            <ul class="scope-list" id="scopes-oyagi">
-              <li>情報構成</li>
-              <li>Webデザイン</li>
-              <li>レスポンシブ対応</li>
-              <li>フロントエンド実装</li>
-            </ul>
-          </div>
-          <p class="work__link">
-            <a class="text-link" href="https://oyagi.co/" target="_blank" rel="noopener noreferrer">公開サイトを見る<span aria-hidden="true"> →</span></a>
-          </p>
         </div>
       </article>
 
       <article class="work work--solairo" id="work-solairo" aria-labelledby="work-solairo-title">
-        <div class="work__intro work__intro--solairo">
-          <p class="work__index"><span>02</span> / Landing Page</p>
-          <h3 id="work-solairo-title">SOLAIRO</h3>
-          <p class="work__tagline">あなたのそばで、ずっと息づく。</p>
-          <p class="work__summary">ペットや大切な存在の個性や記憶を、色と光で表現する「波動エネルギーアート」のサービスLP。コンセプト、お客様との約束、利用場面、制作の流れ、料金、FAQ、相談導線までを、一つの世界観の中で伝えるサイト。</p>
-        </div>
-
-        <div class="work__cover work__cover--solairo">
-          <p class="cover-badge">PROJECT COVER</p>
-          <div class="solairo-cover">
-            <div class="solairo-cover__brand">
-              <img src="./assets/images/works/solairo/brand-logo.png" alt="SOLAIRO ENERGY ARTのロゴ" width="709" height="273">
+        <div class="page-shell">
+          <header class="work-heading work-heading--dark">
+            <p class="work-heading__index">02</p>
+            <div class="work-heading__main">
+              <p class="work-heading__category">Landing Page</p>
+              <h3 id="work-solairo-title">SOLAIRO</h3>
             </div>
-            <div class="solairo-cover__stage">
-              <figure class="solairo-cover__art">
-                <img src="./assets/images/works/solairo/Illust2.jpeg" alt="色と光を使った波動エネルギーアートの作品例" width="1400" height="975" loading="lazy" decoding="async">
-              </figure>
-              <figure class="solairo-cover__main">
-                <img src="./assets/images/works/solairo/petil.png" alt="ペットをモチーフにした波動エネルギーアート作品例" width="933" height="1400" loading="lazy" decoding="async">
-              </figure>
-            </div>
-            <ul class="solairo-cover__gallery" aria-label="利用場面のイラスト">
-              <li>
-                <img src="./assets/images/works/solairo/illust-journey.png" alt="旅の思い出としての利用場面イラスト" width="512" height="512" loading="lazy" decoding="async">
-              </li>
-              <li>
-                <img src="./assets/images/works/solairo/illust-celebration.png" alt="お祝いとしての利用場面イラスト" width="512" height="512" loading="lazy" decoding="async">
-              </li>
-              <li>
-                <img src="./assets/images/works/solairo/illust-gift.png" alt="ギフトとしての利用場面イラスト" width="512" height="512" loading="lazy" decoding="async">
-              </li>
-            </ul>
-          </div>
-        </div>
+            <p class="work-heading__message">あなたのそばで、<br>ずっと息づく。</p>
+          </header>
 
-        <div class="work__body work__body--solairo">
-          <div class="work__block">
-            <h4>課題</h4>
-            <p>抽象的で言葉だけでは伝わりにくいサービスの世界観を、依頼前に必要な実用情報と一緒に、無理なく読み進められる順序へ落とす必要がありました。</p>
+          <div class="solairo-project" data-motion>
+            <div class="solairo-project__brand">
+              <p>Energy Art / Landing Page</p>
+              <img src="./assets/images/works/solairo/brand-logo.png" alt="SOLAIRO ENERGY ARTのロゴ" width="709" height="273" loading="lazy" decoding="async">
+            </div>
+            <figure class="solairo-project__ambient">
+              <img src="./assets/images/works/solairo/Illust2.jpeg" alt="色と光を使った波動エネルギーアートの作品例" width="1400" height="975" loading="lazy" decoding="async">
+            </figure>
+            <figure class="solairo-project__main">
+              <img src="./assets/images/works/solairo/petil.png" alt="ペットをモチーフにした波動エネルギーアート作品例" width="933" height="1400" loading="lazy" decoding="async">
+            </figure>
+            <div class="solairo-project__mini" aria-label="SOLAIROの利用場面イラスト">
+              <figure><img src="./assets/images/works/solairo/illust-journey.png" alt="旅の思い出としての利用場面" width="512" height="512" loading="lazy" decoding="async"></figure>
+              <figure><img src="./assets/images/works/solairo/illust-celebration.png" alt="お祝いとしての利用場面" width="512" height="512" loading="lazy" decoding="async"></figure>
+              <figure><img src="./assets/images/works/solairo/illust-gift.png" alt="ギフトとしての利用場面" width="512" height="512" loading="lazy" decoding="async"></figure>
+            </div>
+            <p class="solairo-project__note">Memory, color and light.</p>
           </div>
-          <div class="work__block">
-            <h4>設計の要点</h4>
-            <p>言葉だけでは伝わりにくいサービスの世界観を、利用場面、制作工程、料金、FAQへ段階的に分解。感情に寄り添う表現と、依頼前に必要な実用情報が同じページで自然につながる構成を目指しました。</p>
+
+          <div class="work-detail work-detail--dark">
+            <p class="work-detail__summary">ペットや大切な存在の個性や記憶を、色と光で表現する波動エネルギーアートのサービスLP。</p>
+            <div class="work-detail__columns">
+              <section>
+                <p class="detail-label">Challenge</p>
+                <h4>課題</h4>
+                <p>抽象的で言葉だけでは伝わりにくいサービスの世界観を、依頼前に必要な実用情報と一緒に、無理なく読み進められる順序へ落とす必要がありました。</p>
+              </section>
+              <section>
+                <p class="detail-label">Design Intent</p>
+                <h4>設計意図</h4>
+                <p>利用場面、制作工程、料金、FAQへ段階的に分解。感情に寄り添う表現と、依頼前に必要な情報が自然につながる構成を目指しました。</p>
+              </section>
+            </div>
+            <div class="work-detail__footer">
+              <div>
+                <p class="detail-label">Scope</p>
+                <ul class="scope-list" aria-label="SOLAIROの担当範囲">
+                  <li>Structure</li>
+                  <li>Copy Organization</li>
+                  <li>Web Design</li>
+                  <li>Responsive Design</li>
+                  <li>Front-end</li>
+                </ul>
+              </div>
+              <a class="project-link" href="https://www.solairoenergy.com/" target="_blank" rel="noopener noreferrer">公開LPを見る<span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="work__block">
-            <h4>担当範囲</h4>
-            <!-- 担当範囲の差し替えはこのリストのみ編集 -->
-            <ul class="scope-list" id="scopes-solairo">
-              <li>構成設計</li>
-              <li>コピー整理</li>
-              <li>Webデザイン</li>
-              <li>レスポンシブ対応</li>
-              <li>フロントエンド実装</li>
-            </ul>
-          </div>
-          <p class="work__link">
-            <a class="text-link" href="https://www.solairoenergy.com/" target="_blank" rel="noopener noreferrer">公開LPを見る<span aria-hidden="true"> →</span></a>
-          </p>
         </div>
       </article>
 
       <article class="work work--instagram" id="work-instagram" aria-labelledby="work-instagram-title">
-        <div class="work__intro">
-          <p class="work__index"><span>03</span> / Social Creative</p>
-          <h3 id="work-instagram-title">中勝観光バス｜Instagram Creative</h3>
-          <p class="work__summary">京都・関西エリアの貸切バスサービスを伝えるInstagram投稿クリエイティブ。京都観光の情緒を伝える投稿、中国語表記を含む訪日旅行者向けの投稿、貸切バスの料金・車両・利用イメージを伝える販促投稿など、目的に合わせて複数のデザイントーンを制作。</p>
-        </div>
-
-        <div class="ig-mosaic" aria-label="Instagram投稿クリエイティブ">
-          <figure class="ig-mosaic__item ig-mosaic__item--a">
-            <img src="./assets/images/works/instagram/instagram-01-gion-shirakawa.webp" alt="祇園白川の夜景を使った観光案内系の投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--b">
-            <img src="./assets/images/works/instagram/instagram-05-charter-bus-red.webp" alt="紅葉シーズン向けの貸切バス販促投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--c">
-            <img src="./assets/images/works/instagram/instagram-02-maiko-night.webp" alt="夜の京都の雰囲気を伝える投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--d">
-            <img src="./assets/images/works/instagram/instagram-07-service-sheet.webp" alt="車両と料金構成を整理したサービス案内投稿" width="1086" height="1536" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--e">
-            <img src="./assets/images/works/instagram/instagram-03-autumn-interior.webp" alt="秋の室内風景を使った情緒的な投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--f">
-            <img src="./assets/images/works/instagram/instagram-09-price-promo.webp" alt="貸切バスの料金訴求ポスト" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--g">
-            <img src="./assets/images/works/instagram/instagram-04-night-illumination.webp" alt="夜間ライトアップを主題にした投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--h">
-            <img src="./assets/images/works/instagram/instagram-06-charter-bus-gold.webp" alt="金色トーンの貸切バス販促投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-          <figure class="ig-mosaic__item ig-mosaic__item--i">
-            <img src="./assets/images/works/instagram/instagram-08-service-sheet-mockup.webp" alt="サービス案内をモックアップで見せた投稿" width="1080" height="1350" loading="lazy" decoding="async">
-          </figure>
-        </div>
-
-        <div class="work__body">
-          <div class="work__block">
-            <h4>設計の要点</h4>
-            <p>観光地の情緒を見せる投稿から、料金や車両を明確に伝える販促投稿まで、目的に応じて構図・書体・情報量を調整。単体の投稿だけでなく、フィード全体でサービスの幅が伝わる見せ方を設計しました。</p>
+        <header class="work-heading page-shell">
+          <p class="work-heading__index">03</p>
+          <div class="work-heading__main">
+            <p class="work-heading__category">Social Creative</p>
+            <h3 id="work-instagram-title">中勝観光バス<span>Instagram Creative</span></h3>
           </div>
-          <div class="work__block">
-            <h4>担当範囲</h4>
-            <!-- 担当範囲の差し替えはこのリストのみ編集 -->
-            <ul class="scope-list" id="scopes-instagram">
-              <li>投稿企画</li>
-              <li>投稿デザイン</li>
-              <li>画像選定・加工</li>
-              <li>フィードのトーン設計</li>
-              <li>運用サポート</li>
-            </ul>
+          <p class="work-heading__message">情緒と情報を、<br>一つのフィードに。</p>
+        </header>
+
+        <div class="instagram-lead page-shell">
+          <p>京都・関西エリアの貸切バスサービスを伝えるInstagram投稿クリエイティブ。</p>
+          <p>観光地の情緒を見せる投稿から、料金や車両を明確に伝える販促投稿まで、目的に応じて構図・書体・情報量を調整しました。</p>
+        </div>
+
+        <div class="ig-gallery page-shell" aria-label="Instagram投稿制作実績" data-motion>
+          <a class="ig-gallery__item ig-gallery__item--01" href="./assets/images/works/instagram/instagram-01-gion-shirakawa.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-01-gion-shirakawa.webp" alt="祇園白川の夜景を使った観光案内投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>01 / Destination</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--05" href="./assets/images/works/instagram/instagram-05-charter-bus-red.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-05-charter-bus-red.webp" alt="紅葉シーズンに向けた貸切バス販促投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>05 / Promotion</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--02" href="./assets/images/works/instagram/instagram-02-maiko-night.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-02-maiko-night.webp" alt="夜の京都と舞妓を主題にした観光案内投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>02 / Atmosphere</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--07" href="./assets/images/works/instagram/instagram-07-service-sheet.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-07-service-sheet.webp" alt="貸切バスの車両と料金構成を整理したサービス案内" width="1086" height="1536" loading="lazy" decoding="async">
+            <span>07 / Service Guide</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--03" href="./assets/images/works/instagram/instagram-03-autumn-interior.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-03-autumn-interior.webp" alt="秋の室内風景を使った観光案内投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>03 / Destination</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--09" href="./assets/images/works/instagram/instagram-09-price-promo.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-09-price-promo.webp" alt="貸切バスの料金を訴求する販促投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>09 / Price Promotion</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--04" href="./assets/images/works/instagram/instagram-04-night-illumination.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-04-night-illumination.webp" alt="夜間ライトアップを主題にした観光案内投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>04 / Night View</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--06" href="./assets/images/works/instagram/instagram-06-charter-bus-gold.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-06-charter-bus-gold.webp" alt="金色を基調にした貸切バス販促投稿" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>06 / Promotion</span>
+          </a>
+          <a class="ig-gallery__item ig-gallery__item--08" href="./assets/images/works/instagram/instagram-08-service-sheet-mockup.webp" target="_blank" rel="noopener noreferrer" data-gallery-item>
+            <img src="./assets/images/works/instagram/instagram-08-service-sheet-mockup.webp" alt="サービス案内を印刷物風に見せたモックアップ" width="1080" height="1350" loading="lazy" decoding="async">
+            <span>08 / Mockup</span>
+          </a>
+        </div>
+
+        <div class="work-detail page-shell">
+          <div class="work-detail__columns work-detail__columns--single">
+            <section>
+              <p class="detail-label">Design Intent</p>
+              <h4>設計意図</h4>
+              <p>投稿単体だけでなく、フィード全体でサービスの幅が伝わる見せ方を設計。観光案内、料金訴求、サービス案内の目的ごとに表現を変えています。</p>
+            </section>
+          </div>
+          <div class="work-detail__footer">
+            <div>
+              <p class="detail-label">Scope</p>
+              <ul class="scope-list" aria-label="Instagram Creativeの担当範囲">
+                <li>Content Planning</li>
+                <li>Post Design</li>
+                <li>Image Selection / Retouch</li>
+                <li>Feed Tone Design</li>
+                <li>Operation Support</li>
+              </ul>
+            </div>
           </div>
         </div>
       </article>
     </section>
 
     <section class="capabilities" id="capabilities" aria-labelledby="capabilities-heading">
-      <div class="section-head">
-        <p class="label">Capabilities</p>
-        <h2 id="capabilities-heading">できること</h2>
+      <div class="section-intro page-shell">
+        <p class="section-number">02 / Capabilities</p>
+        <div>
+          <h2 id="capabilities-heading">Capabilities</h2>
+          <p>構成から実装まで、<br>一つの意図でつなげます。</p>
+        </div>
       </div>
-      <ol class="cap-list">
-        <li class="cap-item">
-          <p class="cap-item__index">01</p>
-          <div class="cap-item__body">
-            <h3>Web Site</h3>
-            <ul>
-              <li>コーポレートサイト</li>
-              <li>店舗サイト</li>
-              <li>情報設計</li>
-              <li>レスポンシブ実装</li>
-            </ul>
-          </div>
+
+      <ol class="capability-list page-shell">
+        <li>
+          <p class="capability-list__number">01</p>
+          <h3>Direction</h3>
+          <p>事業内容、対象、目的を整理し、必要な情報と伝える順番を設計します。</p>
+          <span aria-hidden="true">Information &amp; Structure</span>
         </li>
-        <li class="cap-item">
-          <p class="cap-item__index">02</p>
-          <div class="cap-item__body">
-            <h3>Landing Page</h3>
-            <ul>
-              <li>構成設計</li>
-              <li>コピー整理</li>
-              <li>デザイン</li>
-              <li>HTML / CSS / JavaScript実装</li>
-            </ul>
-          </div>
+        <li>
+          <p class="capability-list__number">02</p>
+          <h3>Web Design</h3>
+          <p>業種やサービスに合わせて、信頼感と個性を両立した画面を設計します。</p>
+          <span aria-hidden="true">Visual &amp; Experience</span>
         </li>
-        <li class="cap-item">
-          <p class="cap-item__index">03</p>
-          <div class="cap-item__body">
-            <h3>Social Creative</h3>
-            <ul>
-              <li>Instagram投稿デザイン</li>
-              <li>画像加工</li>
-              <li>フィードのトーン設計</li>
-              <li>運用サポート</li>
-            </ul>
-          </div>
+        <li>
+          <p class="capability-list__number">03</p>
+          <h3>Front-end</h3>
+          <p>HTML、CSS、JavaScriptを用いて、PC・スマートフォンに対応した形へ実装します。</p>
+          <span aria-hidden="true">Code &amp; Responsive</span>
+        </li>
+        <li>
+          <p class="capability-list__number">04</p>
+          <h3>Social Creative</h3>
+          <p>Instagram投稿の企画、デザイン、画像加工、フィード全体のトーン設計に対応します。</p>
+          <span aria-hidden="true">Content &amp; Tone</span>
         </li>
       </ol>
     </section>
 
-    <section class="approach" id="approach" aria-labelledby="approach-heading">
-      <div class="section-head">
-        <p class="label">Approach</p>
-        <h2 id="approach-heading">見た目を作る前に、伝える順番を整える。</h2>
+    <section class="approach" aria-labelledby="approach-heading">
+      <div class="approach__inner page-shell">
+        <div class="approach__heading">
+          <p class="section-number">03 / Approach</p>
+          <h2 id="approach-heading"><span>見た目を作る前に、</span><span>伝える順番を整える。</span></h2>
+        </div>
+
+        <ol class="approach-list">
+          <li>
+            <p>01</p>
+            <div><h3>聞く</h3><span>Listen</span></div>
+            <p>事業、対象、目的を整理する。</p>
+          </li>
+          <li>
+            <p>02</p>
+            <div><h3>組み立てる</h3><span>Structure</span></div>
+            <p>必要な情報と、伝える順番を設計する。</p>
+          </li>
+          <li>
+            <p>03</p>
+            <div><h3>形にする</h3><span>Create</span></div>
+            <p>構成、デザイン、実装を一つの意図でつなぐ。</p>
+          </li>
+          <li>
+            <p>04</p>
+            <div><h3>確かめる</h3><span>Refine</span></div>
+            <p>実際の画面で、読みやすさと導線を調整する。</p>
+          </li>
+        </ol>
       </div>
-      <ol class="approach-list">
-        <li>
-          <p class="approach-list__num">1</p>
-          <h3>聞く</h3>
-          <p>事業、対象、目的を整理する。</p>
-        </li>
-        <li>
-          <p class="approach-list__num">2</p>
-          <h3>組み立てる</h3>
-          <p>必要な情報と、伝える順番を設計する。</p>
-        </li>
-        <li>
-          <p class="approach-list__num">3</p>
-          <h3>形にする</h3>
-          <p>デザインと実装を一つの意図でつなぐ。</p>
-        </li>
-      </ol>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-heading">
-      <div class="about__grid">
-        <div class="about__copy">
-          <p class="label">About</p>
-          <h2 id="about-heading">京都を拠点に、Web制作をしています。</h2>
-          <p>WebサイトやLPの構成、デザイン、実装を行っています。見た目を整えるだけでなく、事業の内容や伝えたいことを整理し、見る人に届く順番へ組み直すことを大切にしています。個人事業主や店舗の方にも、まだ内容が固まっていない段階から相談していただける距離感を意識しています。</p>
-          <p class="about__place">Kyoto, Japan</p>
+      <div class="about__inner page-shell">
+        <p class="section-number">04 / About</p>
+        <div class="about__main">
+          <h2 id="about-heading"><span>京都を拠点に、</span><span>Web制作をしています。</span></h2>
+          <div class="about__copy">
+            <p>WebサイトやLPの構成、デザイン、実装を行っています。</p>
+            <p>見た目を整えるだけでなく、事業の内容や伝えたいことを整理し、見る人に届く順番へ組み直すことを大切にしています。</p>
+            <p>個人事業主や店舗の方にも、まだ内容が固まっていない段階から相談していただける距離感を意識しています。</p>
+          </div>
         </div>
-        <div class="about__panel" aria-hidden="true">
-          <p class="about__panel-name"><!-- TODO: 制作者名・表記を変更 -->YOSHIKI</p>
-          <p class="about__panel-label">WEB DESIGN</p>
-          <p class="about__panel-line">整理して、届くかたちへ。</p>
-        </div>
+        <dl class="about__meta">
+          <div><dt>Base</dt><dd>Kyoto, Japan</dd></div>
+          <div><dt>Field</dt><dd>Web Site / LP / Social Creative</dd></div>
+          <div><dt>Tools</dt><dd>Design / HTML / CSS / JavaScript</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
-      <div class="section-head">
-        <p class="label">Contact</p>
-        <h2 id="contact-heading">まだ形になっていない段階から、ご相談ください。</h2>
-        <p class="section-head__text">WebサイトやLPを作りたいものの、何から決めればよいか分からない段階でも大丈夫です。事業内容と目的を整理するところから進めます。</p>
+      <div class="contact__inner page-shell">
+        <p class="section-number">05 / Contact</p>
+        <div class="contact__content">
+          <h2 id="contact-heading"><span>まだ形になっていない段階から、</span><span>ご相談ください。</span></h2>
+          <p>WebサイトやLPを作りたいものの、何から決めればよいか分からない段階でも大丈夫です。事業内容と目的を整理するところから進めます。</p>
+
+          <ul class="contact-list">
+            <li>
+              <p><span>01</span>Email</p>
+              <!-- TODO: メールアドレスとmailtoリンクを設定 -->
+              <span class="contact-list__placeholder">メールアドレスを設定</span>
+            </li>
+            <li>
+              <p><span>02</span>Instagram</p>
+              <!-- TODO: Instagramの表示名とURLを設定 -->
+              <span class="contact-list__placeholder">Instagram URLを設定</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <ul class="contact-list">
-        <li>
-          <span class="contact-list__label">Email</span>
-          <!-- TODO: メールアドレスを変更 -->
-          <a class="text-link" href="mailto:your-email@example.com">your-email@example.com</a>
-        </li>
-        <li>
-          <span class="contact-list__label">Instagram</span>
-          <!-- TODO: Instagram URLを変更 -->
-          <a class="text-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">instagram.com</a>
-        </li>
-      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="site-footer__inner">
-      <!-- TODO: 制作者名・表記を変更 -->
-      <p class="site-footer__name">YOSHIKI</p>
-      <p class="site-footer__meta">Kyoto, Japan</p>
+    <div class="site-footer__inner page-shell">
+      <div>
+        <p class="site-footer__logo">YOSHIKI</p>
+        <p>Kyoto, Japan</p>
+      </div>
+      <nav aria-label="フッターナビゲーション">
+        <a href="#contact">Email</a>
+        <a href="#contact">Instagram</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
       <p class="site-footer__copy"><small>&copy; <span id="year">2026</span> YOSHIKI</small></p>
     </div>
   </footer>
+
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-dialog-title">
+    <div class="image-dialog__bar">
+      <p id="image-dialog-title">Instagram Creative</p>
+      <button type="button" data-dialog-close>閉じる <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="image-dialog__stage">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="1086" height="1536" data-dialog-image>
+    </div>
+  </dialog>
 
   <script src="./js/main.js" defer></script>
 </body>
