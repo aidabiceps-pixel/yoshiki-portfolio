@@ -7,7 +7,6 @@
   const navToggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#site-nav");
   const year = document.querySelector("#year");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (year) {
     year.textContent = String(new Date().getFullYear());
@@ -34,19 +33,17 @@
   }
 
   if (navToggle && nav) {
-    const firstNavLink = nav.querySelector("a");
+    const navLabel = navToggle.querySelector(".nav-toggle__label");
+    const firstLink = nav.querySelector("a");
 
     const setNavState = (isOpen, returnFocus = false) => {
       navToggle.setAttribute("aria-expanded", String(isOpen));
       navToggle.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
-      navToggle.querySelector(".nav-toggle__label").textContent = isOpen ? "Close" : "Menu";
       nav.classList.toggle("is-open", isOpen);
 
-      if (isOpen && firstNavLink) {
-        firstNavLink.focus();
-      } else if (returnFocus) {
-        navToggle.focus();
-      }
+      if (navLabel) navLabel.textContent = isOpen ? "Close" : "Menu";
+      if (isOpen && firstLink) firstLink.focus();
+      if (!isOpen && returnFocus) navToggle.focus();
     };
 
     navToggle.addEventListener("click", () => {
@@ -79,67 +76,48 @@
     );
   }
 
-  const dialog = document.querySelector("#image-dialog");
-  const dialogImage = dialog?.querySelector("[data-dialog-image]");
-  const dialogClose = dialog?.querySelector("[data-dialog-close]");
-  const galleryItems = document.querySelectorAll("[data-gallery-item]");
+  const viewer = document.querySelector("#image-viewer");
+  const viewerImage = viewer?.querySelector("[data-viewer-image]");
+  const viewerTitle = viewer?.querySelector("#image-viewer-title");
+  const viewerClose = viewer?.querySelector("[data-viewer-close]");
+  const viewerItems = document.querySelectorAll("[data-viewer-item]");
   const transparentImage = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
-  let dialogOpener = null;
+  let viewerOpener = null;
 
-  if (dialog && dialogImage && dialogClose && typeof dialog.showModal === "function") {
-    const closeDialog = () => {
-      if (dialog.open) dialog.close();
+  if (viewer && viewerImage && viewerClose && typeof viewer.showModal === "function") {
+    const closeViewer = () => {
+      if (viewer.open) viewer.close();
     };
 
-    galleryItems.forEach((item) => {
+    viewerItems.forEach((item) => {
       item.addEventListener("click", (event) => {
-        event.preventDefault();
         const thumbnail = item.querySelector("img");
         if (!thumbnail) return;
 
-        dialogOpener = item;
-        dialogImage.src = item.href;
-        dialogImage.alt = thumbnail.alt;
-        document.body.classList.add("is-dialog-open");
-        dialog.showModal();
-        dialogClose.focus();
+        event.preventDefault();
+        viewerOpener = item;
+        viewerImage.src = item.href;
+        viewerImage.alt = thumbnail.alt;
+        if (viewerTitle) viewerTitle.textContent = thumbnail.alt;
+        document.body.classList.add("is-viewer-open");
+        viewer.showModal();
+        viewerClose.focus();
       });
     });
 
-    dialogClose.addEventListener("click", closeDialog);
+    viewerClose.addEventListener("click", closeViewer);
 
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) closeDialog();
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) closeViewer();
     });
 
-    dialog.addEventListener("close", () => {
-      document.body.classList.remove("is-dialog-open");
-      dialogImage.src = transparentImage;
-      dialogImage.alt = "";
-      if (dialogOpener) dialogOpener.focus();
-      dialogOpener = null;
+    viewer.addEventListener("close", () => {
+      document.body.classList.remove("is-viewer-open");
+      viewerImage.src = transparentImage;
+      viewerImage.alt = "";
+      if (viewerTitle) viewerTitle.textContent = "Work Preview";
+      if (viewerOpener) viewerOpener.focus();
+      viewerOpener = null;
     });
-  }
-
-  if (!reduceMotion.matches && "IntersectionObserver" in window) {
-    const motionTargets = document.querySelectorAll("[data-motion]");
-    const motionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.animate(
-            [
-              { opacity: 0.86, transform: "translateY(14px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" }
-          );
-          motionObserver.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
-    motionTargets.forEach((target) => motionObserver.observe(target));
   }
 })();
