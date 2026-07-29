@@ -1,123 +1,151 @@
+/* ============================================================
+   Aida Creative — Portfolio v2 Prototype
+   依存ライブラリなし / prefers-reduced-motion 対応
+   ============================================================ */
 (() => {
   "use strict";
 
-  document.documentElement.classList.add("js-ready");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const header = document.querySelector(".site-header");
-  const navToggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector("#site-nav");
-  const year = document.querySelector("#year");
+  /* ---------- 初期表示（Heroタイトルのマスク解除） ---------- */
+  window.addEventListener("load", () => {
+    requestAnimationFrame(() => document.body.classList.add("is-loaded"));
+  });
 
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
+  /* ---------- ヘッダー：スクロールで背景を付ける ---------- */
+  const head = document.getElementById("siteHead");
+  const onHeadScroll = () => {
+    head.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", onHeadScroll, { passive: true });
+  onHeadScroll();
 
-  if (header) {
-    let ticking = false;
+  /* ---------- SPメニュー ---------- */
+  const menuBtn = document.getElementById("menuBtn");
+  const overlay = document.getElementById("menuOverlay");
+  overlay.hidden = false; // 表示制御はCSS（visibility）に委ねる
 
-    const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-      ticking = false;
-    };
+  const setMenu = (open) => {
+    overlay.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    const label = menuBtn.querySelector(".menu-btn__label");
+    label.textContent = open ? label.dataset.close : label.dataset.open;
+  };
 
-    updateHeader();
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateHeader);
-      },
-      { passive: true }
-    );
-  }
+  menuBtn.addEventListener("click", () => {
+    setMenu(!overlay.classList.contains("is-open"));
+  });
+  overlay.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => setMenu(false));
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) setMenu(false);
+  });
 
-  if (navToggle && nav) {
-    const navLabel = navToggle.querySelector(".nav-toggle__label");
-    const firstLink = nav.querySelector("a");
+  /* ---------- スクロールスパイ（現在地表示） ---------- */
+  const spyLinks = new Map();
+  document.querySelectorAll("[data-spy]").forEach((a) => {
+    spyLinks.set(a.dataset.spy, a);
+  });
 
-    const setNavState = (isOpen, returnFocus = false) => {
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
-      nav.classList.toggle("is-open", isOpen);
-
-      if (navLabel) navLabel.textContent = isOpen ? "Close" : "Menu";
-      if (isOpen && firstLink) firstLink.focus();
-      if (!isOpen && returnFocus) navToggle.focus();
-    };
-
-    navToggle.addEventListener("click", () => {
-      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      setNavState(!isOpen);
-    });
-
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setNavState(false));
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (navToggle.getAttribute("aria-expanded") !== "true") return;
-      setNavState(false, true);
-    });
-
-    document.addEventListener("click", (event) => {
-      if (navToggle.getAttribute("aria-expanded") !== "true") return;
-      if (nav.contains(event.target) || navToggle.contains(event.target)) return;
-      setNavState(false);
-    });
-
-    window.addEventListener(
-      "resize",
-      () => {
-        if (window.innerWidth > 900) setNavState(false);
-      },
-      { passive: true }
-    );
-  }
-
-  const viewer = document.querySelector("#image-viewer");
-  const viewerImage = viewer?.querySelector("[data-viewer-image]");
-  const viewerTitle = viewer?.querySelector("#image-viewer-title");
-  const viewerClose = viewer?.querySelector("[data-viewer-close]");
-  const viewerItems = document.querySelectorAll("[data-viewer-item]");
-  const transparentImage = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
-  let viewerOpener = null;
-
-  if (viewer && viewerImage && viewerClose && typeof viewer.showModal === "function") {
-    const closeViewer = () => {
-      if (viewer.open) viewer.close();
-    };
-
-    viewerItems.forEach((item) => {
-      item.addEventListener("click", (event) => {
-        const thumbnail = item.querySelector("img");
-        if (!thumbnail) return;
-
-        event.preventDefault();
-        viewerOpener = item;
-        viewerImage.src = item.href;
-        viewerImage.alt = thumbnail.alt;
-        if (viewerTitle) viewerTitle.textContent = thumbnail.alt;
-        document.body.classList.add("is-viewer-open");
-        viewer.showModal();
-        viewerClose.focus();
+  const spyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        spyLinks.forEach((a) => a.classList.remove("is-current"));
+        const link = spyLinks.get(entry.target.id);
+        if (link) link.classList.add("is-current");
       });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  ["works", "approach", "graphics", "about", "contact"].forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec) spyObserver.observe(sec);
+  });
+
+  /* ---------- 出現アニメーション ---------- */
+  const revealTargets = document.querySelectorAll(".reveal, .contact__huge");
+  if (reduceMotion.matches) {
+    revealTargets.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* ---------- パララックス（画像のみ、PC幅かつ motion 許可時） ---------- */
+  const plxEls = Array.from(document.querySelectorAll("[data-plx]"));
+  let plxActive = false;
+  let ticking = false;
+
+  const updatePlx = () => {
+    ticking = false;
+    if (!plxActive) return;
+    const vhHalf = window.innerHeight / 2;
+    plxEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
+      const offset = rect.top + rect.height / 2 - vhHalf;
+      const y = -offset * parseFloat(el.dataset.plx);
+      el.style.setProperty("--plx", y.toFixed(1) + "px");
     });
+  };
 
-    viewerClose.addEventListener("click", closeViewer);
+  const requestPlx = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updatePlx);
+    }
+  };
 
-    viewer.addEventListener("click", (event) => {
-      if (event.target === viewer) closeViewer();
+  const evalPlx = () => {
+    const next = !reduceMotion.matches && window.innerWidth >= 900;
+    if (next === plxActive) return;
+    plxActive = next;
+    if (!plxActive) {
+      plxEls.forEach((el) => el.style.removeProperty("--plx"));
+    } else {
+      requestPlx();
+    }
+  };
+
+  window.addEventListener("scroll", requestPlx, { passive: true });
+  window.addEventListener("resize", () => { evalPlx(); requestPlx(); });
+  reduceMotion.addEventListener?.("change", evalPlx);
+  evalPlx();
+  requestPlx();
+
+  /* ---------- ギャラリー：PCでのドラッグスクロール ---------- */
+  const gallery = document.querySelector(".gallery");
+  if (gallery && window.matchMedia("(hover: hover)").matches) {
+    let isDown = false;
+    let startX = 0;
+    let startLeft = 0;
+
+    gallery.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      isDown = true;
+      startX = e.clientX;
+      startLeft = gallery.scrollLeft;
+      gallery.classList.add("is-dragging");
     });
-
-    viewer.addEventListener("close", () => {
-      document.body.classList.remove("is-viewer-open");
-      viewerImage.src = transparentImage;
-      viewerImage.alt = "";
-      if (viewerTitle) viewerTitle.textContent = "Work Preview";
-      if (viewerOpener) viewerOpener.focus();
-      viewerOpener = null;
+    window.addEventListener("pointermove", (e) => {
+      if (!isDown) return;
+      gallery.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    window.addEventListener("pointerup", () => {
+      isDown = false;
+      gallery.classList.remove("is-dragging");
     });
   }
 })();
